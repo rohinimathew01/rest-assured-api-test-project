@@ -1,0 +1,103 @@
+package TestSuit;
+
+import Config.RestApiConfig;
+import Config.RestApiEndPoints;
+
+import static io.restassured.RestAssured.*;
+import org.junit.jupiter.api.Test;
+
+
+public class TestCases extends RestApiConfig {
+	
+
+
+	RestApiEndPoints rest = new RestApiEndPoints();
+
+//to get all employees
+@Test
+public void ToGetApi() {
+
+
+	setup();
+	
+	given().log().all().
+	when().get(rest.all_employees).
+	then().log().all();
+	
+	
+	}
+
+	
+	// to get single employee with id 3
+
+	@Test
+
+public void ToGetApisingle() {
+
+	setup();
+	
+	
+	given().log().all().
+	pathParams("id",3).when().get(rest.Single_employee).
+	then().log().all();
+	
+	}
+	
+	// to create  single employee 
+@Test
+
+public void ToPostApisingle() {
+
+	setup();
+	
+	
+	String JSONbody = "{\r\n"
+			+ "  \"name\": \"testTest\",\r\n"
+			+ "  \"salary\": \"123\",\r\n"
+			+ "  \"age\": \"23\"\r\n"
+			+ "}\r\n"
+			+ "";
+	
+	given().log().all().
+	when().body(JSONbody).post(rest.create_employee).
+	then().log().all();
+
+	
+	}
+
+
+// to update  single employee 
+@Test
+
+public void ToPutApisingle() {
+
+setup();
+String JSONbody = "{\r\n"
+		+ "  \"name\": \"test\",\r\n"
+		+ "  \"salary\": \"123\",\r\n"
+		+ "  \"age\": \"23\"\r\n"
+		+ "}";
+
+given().log().all().
+when().body(JSONbody).put(rest.update_employee,2).
+then().log().all();
+
+
+}
+	
+	// to delete  single employee with id 4
+@Test
+
+public void TodeleteApisingle() {
+
+	setup();
+	
+	
+	given().log().all().
+	pathParams("id",1806).when().delete(rest.delete_employee).
+	then().log().all();
+	
+	
+	}
+
+}
